@@ -22,7 +22,7 @@ const blogPosts = [
             "Taş fırında pide yapımının sırrı hamurun kıvamında ve fırının sıcaklığında gizlidir. Günlük hazırlanan hamur, doğru dinlenme süresi ve 300°C üzerindeki taş fırın birleşince ortaya çıkan lezzet başka hiçbir yöntemle elde edilemez.",
         date: "2026-03-05",
         category: "Taş Fırın",
-        image: "/images/menu/trabzon pide.png",
+        image: "/images/menu/trabzon-pide.webp",
         readTime: "5 dk",
     },
     {
@@ -32,7 +32,7 @@ const blogPosts = [
             "Trabzon pidesi, Karadeniz mutfağının en güçlü temsilcilerinden biridir. Tereyağlı hamuru, kuşbaşı eti ve yumurtası ile standart pideden ayrılan bu lezzet, Düzce'de Emre Pide'nin en çok tercih edilen ürünlerinden biridir.",
         date: "2026-03-01",
         category: "Pide Çeşitleri",
-        image: "/images/menu/kavurmalı pide.png",
+        image: "/images/menu/kavurmali-pide.webp",
         readTime: "4 dk",
     },
     {
@@ -42,7 +42,7 @@ const blogPosts = [
             "Düzce, Karadeniz ile Marmara arasında köprü olan bir şehirdir. Bu coğrafi konum, mutfak kültürünü de zenginleştirmiştir. Taş fırın pideciliği Düzce'de nesiller boyu aktarılan bir gelenektir.",
         date: "2026-02-25",
         category: "Kültür",
-        image: "/images/menu/kıymalı.png",
+        image: "/images/menu/kiymali.webp",
         readTime: "6 dk",
     },
     {
@@ -52,7 +52,7 @@ const blogPosts = [
             "Kiremit üzerinde pişirilen yemekler, yüksek ısıda eşit dağılan sıcaklık sayesinde etin doğal suyunu korur. Kiremitte köfte, kuşbaşı ve sucuk en popüler seçenekler arasındadır.",
         date: "2026-02-20",
         category: "Kiremit",
-        image: "/images/menu/kiremit köfte.png",
+        image: "/images/menu/kiremit-kofte.webp",
         readTime: "4 dk",
     },
 ];

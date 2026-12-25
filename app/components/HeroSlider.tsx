@@ -7,17 +7,17 @@ const slides = [
     {
         title: "Trabzon Pide",
         desc: "Karadeniz çizgisini taşıyan tereyağı dokunuşlu güçlü klasik.",
-        image: "/images/menu/trabzon pide.png",
+        image: "/images/menu/trabzon-pide.webp",
     },
     {
         title: "Kavurmalı Pide",
         desc: "Doyurucu iç harç, taş fırın hamuru ve sıcak servis dengesi.",
-        image: "/images/menu/kavurmalı pide.png",
+        image: "/images/menu/kavurmali-pide.webp",
     },
     {
         title: "Kıymalı Pide",
         desc: "Emre Pide'nin en bilinen ürünlerinden biri; net, tanıdık ve güçlü tat.",
-        image: "/images/menu/kıymalı.png",
+        image: "/images/menu/kiymali.webp",
     },
 ];
 

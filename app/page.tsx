@@ -17,19 +17,19 @@ const featuredItems = [
     name: "Trabzon Pide",
     price: "300 TL",
     text: "Karadeniz çizgisini taşıyan, tereyağı dokunuşlu güçlü klasik.",
-    image: "/images/menu/trabzon pide.png",
+    image: "/images/menu/trabzon-pide.webp",
   },
   {
     name: "Kavurmalı Pide",
     price: "350 TL",
     text: "Doyurucu iç harç, taş fırın hamuru ve sıcak servis dengesi.",
-    image: "/images/menu/kavurmalı pide.png",
+    image: "/images/menu/kavurmali-pide.webp",
   },
   {
     name: "Kıymalı Pide",
     price: "200 TL",
     text: "Emre Pide'nin en bilinen ürünlerinden biri; net, tanıdık ve güçlü tat.",
-    image: "/images/menu/kıymalı.png",
+    image: "/images/menu/kiymali.webp",
   },
 ];
 

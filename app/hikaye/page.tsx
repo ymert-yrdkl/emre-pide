@@ -102,7 +102,7 @@ export default function HikayePage() {
             </div>
             <div className="relative aspect-square overflow-hidden rounded-[32px] bg-[#2c1b14]">
               <Image
-                src="/images/menu/trabzon pide.png"
+                src="/images/menu/trabzon-pide.webp"
                 alt="Trabzon Pide"
                 fill
                 className="object-contain scale-105"

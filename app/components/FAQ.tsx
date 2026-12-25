@@ -97,7 +97,7 @@ export default function FAQ() {
                             style={{ transform: "rotate(0deg)" }}
                         >
                             <Image
-                                src="/images/menu/trabzon pide.png"
+                                src="/images/menu/trabzon-pide.webp"
                                 alt="Düzce taş fırında hazırlanan Trabzon pidesi - Emre Pide Salonu"
                                 fill
                                 className="object-contain drop-shadow-[0_15px_40px_rgba(0,0,0,0.5)]"
@@ -159,7 +159,7 @@ export default function FAQ() {
                             style={{ transform: "translateX(30%) rotate(0deg)" }}
                         >
                             <Image
-                                src="/images/menu/trabzon pide.png"
+                                src="/images/menu/trabzon-pide.webp"
                                 alt="Düzce taş fırında hazırlanan Trabzon pidesi - Emre Pide Salonu"
                                 fill
                                 className="object-contain drop-shadow-[0_25px_80px_rgba(0,0,0,0.6)]"
