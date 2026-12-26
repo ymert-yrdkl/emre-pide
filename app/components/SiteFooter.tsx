@@ -94,6 +94,17 @@ export default function SiteFooter() {
           <p className="text-[0.78rem] text-white/35">
             © 2026 Emre Pide Salonu. Tüm hakları saklıdır.
           </p>
+          <p className="text-[0.78rem] text-white/55">
+            Web tasarım:{" "}
+            <a
+              href="https://fanussoft.com"
+              target="_blank"
+              rel="noopener"
+              className="text-[#f4d7a0] no-underline hover:underline"
+            >
+              fanussoft
+            </a>
+          </p>
           <div className="flex items-center gap-4">
             <a
               href="https://www.facebook.com/emrepidesalonu/?locale=tr_TR"
