@@ -1,94 +1,123 @@
-export type MenuItem = {
-  name: string;
-  price: number;
-  price15?: number;
-  image?: string;
+// Emre Pide'nin menüsü. Fiyatlar 28 Aralık 2026'da emrepide.com.tr'den alındı (₺).
+// Site bu listeyi okur; scripts/menu-aktar.mjs aynı listeyi menü sistemine (menu.fanussoft.com) girer.
+export type Urun = {
+  ad: string;
+  /** Tek fiyat ya da 1 porsiyon */
+  fiyat: number;
+  /** 1,5 porsiyon */
+  buyuk?: number;
+  /** public/tabak ve public/pide içindeki fotoğrafın adı */
+  foto?: string;
+  en: string;
+  aciklama?: string;
+  aciklamaEn?: string;
+  /** Menüde "Ustanın önerileri" şeridinde durur */
+  oneri?: boolean;
 };
+export type Kategori = { kod: string; ad: string; en: string; urunler: Urun[] };
 
-export type MenuCategoryKey =
-  | "pideler"
-  | "lahmacun"
-  | "tatlilar"
-  | "kiremit"
-  | "icecekler";
+export const MENU: Kategori[] = [
+  {
+    kod: "pideler",
+    ad: "Pideler",
+    en: "Pide",
+    urunler: [
+      { ad: "Kıymalı Pide", fiyat: 200, buyuk: 300, foto: "kiymali", en: "Pide with minced meat", oneri: true },
+      { ad: "Kıymalı Yumurtalı Pide", fiyat: 220, buyuk: 320, foto: "kiymali-yumurtali", en: "Pide with minced meat and egg" },
+      { ad: "Kıymalı Kaşarlı Pide", fiyat: 220, buyuk: 330, foto: "kiymali-kasarli", en: "Pide with minced meat and cheese" },
+      { ad: "Kuşbaşılı Pide", fiyat: 220, buyuk: 330, en: "Pide with diced meat" },
+      { ad: "Kuşbaşılı Yumurtalı Pide", fiyat: 240, buyuk: 350, foto: "kusbasi-yumurtali", en: "Pide with diced meat and egg" },
+      { ad: "Kuşbaşılı Kaşarlı Pide", fiyat: 240, buyuk: 350, foto: "kusbasi-kasarli", en: "Pide with diced meat and cheese", oneri: true },
+      { ad: "Kaşarlı Pide", fiyat: 220, buyuk: 330, foto: "kasarli", en: "Cheese pide" },
+      { ad: "Kaşarlı Yumurtalı Pide", fiyat: 240, buyuk: 350, foto: "kasarli-yumurtali", en: "Pide with cheese and egg" },
+      { ad: "Kaşarlı Sosisli Pide", fiyat: 250, buyuk: 375, en: "Pide with cheese and sausage" },
+      { ad: "Kaşarlı Sebzeli Pide", fiyat: 220, buyuk: 330, en: "Pide with cheese and vegetables" },
+      { ad: "Kaşarlı Mantarlı Pide", fiyat: 240, buyuk: 360, en: "Pide with cheese and mushrooms" },
+      { ad: "Kaşarlı Sucuklu Pide", fiyat: 250, buyuk: 375, foto: "kasarli-sucuklu", en: "Pide with cheese and sucuk" },
+      { ad: "Kaşarlı Sucuklu Yumurtalı Pide", fiyat: 270, buyuk: 395, foto: "sucuklu-kasarli-yumurtali", en: "Pide with cheese, sucuk and egg" },
+      { ad: "Kavurmalı Pide", fiyat: 350, buyuk: 525, foto: "kavurmali-pide", en: "Pide with kavurma (slow-cooked meat)", oneri: true },
+      { ad: "Kavurmalı Kaşarlı Pide", fiyat: 370, buyuk: 555, foto: "kavurmali-kasarli", en: "Pide with kavurma and cheese" },
+      { ad: "Pastırmalı Pide", fiyat: 370, buyuk: 555, foto: "pastirmali", en: "Pide with pastırma (cured beef)" },
+      { ad: "Pastırmalı Kaşarlı Pide", fiyat: 390, buyuk: 585, foto: "pastirma-kasar", en: "Pide with pastırma and cheese" },
+      { ad: "Bafra Pidesi", fiyat: 250, buyuk: 375, foto: "bafra-pidesi", en: "Bafra pide (closed)" },
+      { ad: "Ton Balıklı Pide", fiyat: 250, buyuk: 375, en: "Pide with tuna" },
+      { ad: "Tavuklu Pide", fiyat: 180, buyuk: 270, foto: "tavuklu-pide", en: "Pide with chicken" },
+      { ad: "Tavuklu Kaşarlı Pide", fiyat: 200, buyuk: 300, foto: "tavuklu-kasarli", en: "Pide with chicken and cheese" },
+      { ad: "Tavuk Dönerli Pide", fiyat: 180, buyuk: 270, foto: "kasarli-tavuk-donerli-pide", en: "Pide with chicken döner" },
+      { ad: "Tavuk Döner Kaşarlı Pide", fiyat: 200, buyuk: 300, foto: "tavuk-donerli-kasarli-pide", en: "Pide with chicken döner and cheese" },
+      { ad: "Et Dönerli Pide", fiyat: 350, buyuk: 525, foto: "et-donerli", en: "Pide with beef döner" },
+      { ad: "Et Döner Kaşarlı Pide", fiyat: 370, buyuk: 555, foto: "et-donerli-kasarli", en: "Pide with beef döner and cheese" },
+      { ad: "Emre Pide Special", fiyat: 220, buyuk: 330, en: "Emre Pide Special" },
+      { ad: "Ispanaklı Pide", fiyat: 160, buyuk: 240, en: "Pide with spinach" },
+      { ad: "Ispanaklı Kaşarlı Pide", fiyat: 180, buyuk: 270, en: "Pide with spinach and cheese" },
+      { ad: "Beyaz Peynirli Pide", fiyat: 220, buyuk: 330, en: "Pide with white cheese" },
+      { ad: "Patatesli Pide", fiyat: 160, buyuk: 240, en: "Pide with potato" },
+      { ad: "Pizza", fiyat: 300, buyuk: 450, en: "Pizza" },
+      { ad: "Trabzon Pidesi", fiyat: 300, buyuk: 450, foto: "trabzon-pide", en: "Trabzon pide", aciklama: "Kuşbaşı et, yumurta ve tereyağı.", aciklamaEn: "Diced meat, egg and butter.", oneri: true },
+      { ad: "Trabzon Yağlısı", fiyat: 300, buyuk: 450, en: "Trabzon yağlısı (buttered pide)" },
+      { ad: "Çıtır Kıymalı Pide", fiyat: 220, buyuk: 330, en: "Crispy pide with minced meat" },
+      { ad: "Çıtır Kıymalı Kaşarlı Pide", fiyat: 240, buyuk: 360, foto: "citir-kiyma-kasar", en: "Crispy pide with minced meat and cheese" },
+      { ad: "Tam Karışık Pide", fiyat: 300, buyuk: 450, foto: "tam-karisik-pide", en: "Mixed pide with everything", oneri: true },
+    ],
+  },
+  {
+    kod: "kiremit",
+    ad: "Kiremit",
+    en: "Baked in clay dishes",
+    urunler: [
+      { ad: "Kiremitte Köfte", fiyat: 350, foto: "kiremit-kofte", en: "Meatballs in a clay dish", oneri: true },
+      { ad: "Kiremitte Kuşbaşı", fiyat: 350, foto: "kiremit-kusbasi", en: "Diced meat in a clay dish" },
+      { ad: "Kiremitte Sucuk", fiyat: 300, foto: "kiremit-sucuk", en: "Sucuk in a clay dish" },
+      { ad: "Kiremitte Kanat", fiyat: 350, en: "Chicken wings in a clay dish" },
+      { ad: "Kiremitte Tavuk", fiyat: 300, foto: "kiremit-tavuk", en: "Chicken in a clay dish" },
+    ],
+  },
+  {
+    kod: "lahmacun",
+    ad: "Lahmacun",
+    en: "Lahmacun",
+    urunler: [
+      { ad: "Lahmacun", fiyat: 110, en: "Lahmacun" },
+      { ad: "Kaşarlı Lahmacun", fiyat: 120, en: "Lahmacun with cheese" },
+      { ad: "Cevizli Lahmacun", fiyat: 130, en: "Lahmacun with walnuts" },
+    ],
+  },
+  {
+    kod: "tatlilar",
+    ad: "Tatlılar",
+    en: "Desserts",
+    urunler: [
+      { ad: "Profiterol", fiyat: 70, en: "Profiteroles" },
+      { ad: "Supangle", fiyat: 70, en: "Supangle (chocolate pudding)" },
+      { ad: "Kazandibi", fiyat: 70, en: "Kazandibi (caramelised milk pudding)" },
+      { ad: "Çikolatalı Pide", fiyat: 200, en: "Chocolate pide" },
+      { ad: "Çikolatalı Cevizli Pide", fiyat: 230, en: "Chocolate and walnut pide" },
+    ],
+  },
+  {
+    kod: "icecekler",
+    ad: "İçecekler",
+    en: "Drinks",
+    urunler: [
+      { ad: "Ayran (Büyük)", fiyat: 30, en: "Ayran (large)" },
+      { ad: "Ayran (Küçük)", fiyat: 20, en: "Ayran (small)" },
+      { ad: "330 ml Kola, Fanta, Sprite", fiyat: 70, en: "330 ml Cola, Fanta, Sprite" },
+      { ad: "330 ml Meyve Suyu", fiyat: 70, en: "330 ml fruit juice" },
+      { ad: "Soda", fiyat: 20, en: "Mineral water" },
+      { ad: "Meyveli Soda", fiyat: 25, en: "Fruit-flavoured mineral water" },
+      { ad: "Su", fiyat: 15, en: "Water" },
+      { ad: "Şalgam", fiyat: 60, en: "Şalgam (fermented turnip juice)" },
+      { ad: "Şıra", fiyat: 60, en: "Şıra (grape must)" },
+      { ad: "1 Lt Kola-Fanta", fiyat: 90, en: "1 l Cola or Fanta" },
+      { ad: "2.5 Lt Kola-Fanta", fiyat: 120, en: "2.5 l Cola or Fanta" },
+    ],
+  },
+];
 
-export const categoryInfo: Record<MenuCategoryKey, { emoji: string; label: string; itemIcon: string }> = {
-  pideler: { emoji: "🥙", label: "Pideler", itemIcon: "🍕" },
-  lahmacun: { emoji: "🌯", label: "Lahmacun", itemIcon: "🌶️" },
-  tatlilar: { emoji: "🍮", label: "Tatlılar", itemIcon: "🍰" },
-  kiremit: { emoji: "🍳", label: "Kiremit", itemIcon: "🔥" },
-  icecekler: { emoji: "🥤", label: "İçecekler", itemIcon: "🧃" },
-};
+export const URUNLER = MENU.flatMap((k) => k.urunler);
 
-export const menuData: Record<MenuCategoryKey, MenuItem[]> = {
-  pideler: [
-    { name: "Kıymalı Pide", price: 200, price15: 300, image: "/images/menu/kiymali.webp" },
-    { name: "Kıymalı Yumurtalı Pide", price: 220, price15: 320, image: "/images/menu/kiymali-yumurtali.webp" },
-    { name: "Kıymalı Kaşarlı Pide", price: 220, price15: 330, image: "/images/menu/kiymali-kasarli.webp" },
-    { name: "Kuşbaşılı Pide", price: 220, price15: 330 },
-    { name: "Kuşbaşılı Yumurtalı Pide", price: 240, price15: 350, image: "/images/menu/kusbasi-yumurtali.webp" },
-    { name: "Kuşbaşılı Kaşarlı Pide", price: 240, price15: 350, image: "/images/menu/kusbasi-kasarli.webp" },
-    { name: "Kaşarlı Pide", price: 220, price15: 330, image: "/images/menu/kasarli.webp" },
-    { name: "Kaşarlı Yumurtalı Pide", price: 240, price15: 350, image: "/images/menu/kasarli-yumurtali.webp" },
-    { name: "Kaşarlı Sosisli Pide", price: 250, price15: 375 },
-    { name: "Kaşarlı Sebzeli Pide", price: 220, price15: 330 },
-    { name: "Kaşarlı Mantarlı Pide", price: 240, price15: 360 },
-    { name: "Kaşarlı Sucuklu Pide", price: 250, price15: 375, image: "/images/menu/kasarli-sucuklu.webp" },
-    { name: "Kaşarlı Sucuklu Yumurtalı Pide", price: 270, price15: 395, image: "/images/menu/sucuklu-kasarli-yumurtali.webp" },
-    { name: "Kavurmalı Pide", price: 350, price15: 525, image: "/images/menu/kavurmali-pide.webp" },
-    { name: "Kavurmalı Kaşarlı Pide", price: 370, price15: 555, image: "/images/menu/kavurmali-kasarli.webp" },
-    { name: "Pastırmalı Pide", price: 370, price15: 555, image: "/images/menu/pastirmali.webp" },
-    { name: "Pastırmalı Kaşarlı Pide", price: 390, price15: 585, image: "/images/menu/pastirma-kasar.webp" },
-    { name: "Bafra Pidesi", price: 250, price15: 375, image: "/images/menu/bafra-pidesi.webp" },
-    { name: "Ton Balıklı Pide", price: 250, price15: 375 },
-    { name: "Tavuklu Pide", price: 180, price15: 270, image: "/images/menu/tavuklu-pide.webp" },
-    { name: "Tavuklu Kaşarlı Pide", price: 200, price15: 300, image: "/images/menu/tavuklu-kasarli.webp" },
-    { name: "Tavuk Dönerli Pide", price: 180, price15: 270, image: "/images/menu/kasarli-tavuk-donerli-pide.webp" },
-    { name: "Tavuk Döner Kaşarlı Pide", price: 200, price15: 300, image: "/images/menu/tavuk-donerli-kasarli-pide.webp" },
-    { name: "Et Dönerli Pide", price: 350, price15: 525, image: "/images/menu/et-donerli.webp" },
-    { name: "Et Döner Kaşarlı Pide", price: 370, price15: 555, image: "/images/menu/et-donerli-kasarli.webp" },
-    { name: "Emre Pide Special", price: 220, price15: 330 },
-    { name: "Ispanaklı Pide", price: 160, price15: 240 },
-    { name: "Ispanaklı Kaşarlı Pide", price: 180, price15: 270 },
-    { name: "Beyaz Peynirli Pide", price: 220, price15: 330 },
-    { name: "Patatesli Pide", price: 160, price15: 240 },
-    { name: "Pizza", price: 300, price15: 450 },
-    { name: "Trabzon Pidesi", price: 300, price15: 450, image: "/images/menu/trabzon-pide.webp" },
-    { name: "Trabzon Yağlısı", price: 300, price15: 450 },
-    { name: "Çıtır Kıymalı Pide", price: 220, price15: 330 },
-    { name: "Çıtır Kıymalı Kaşarlı Pide", price: 240, price15: 360, image: "/images/menu/citir-kiyma-kasar.webp" },
-    { name: "Tam Karışık Pide", price: 300, price15: 450, image: "/images/menu/tam-karisik-pide.webp" },
-  ],
-  lahmacun: [
-    { name: "Lahmacun", price: 110 },
-    { name: "Kaşarlı Lahmacun", price: 120 },
-    { name: "Cevizli Lahmacun", price: 130 },
-  ],
-  tatlilar: [
-    { name: "Profiterol", price: 70 },
-    { name: "Supangle", price: 70 },
-    { name: "Kazandibi", price: 70 },
-    { name: "Çikolatalı Pide", price: 200 },
-    { name: "Çikolatalı Cevizli Pide", price: 230 },
-  ],
-  kiremit: [
-    { name: "Kiremitte Köfte", price: 350, image: "/images/menu/kiremit-kofte.webp" },
-    { name: "Kiremitte Kuşbaşı", price: 350, image: "/images/menu/kiremit-kusbasi.webp" },
-    { name: "Kiremitte Sucuk", price: 300, image: "/images/menu/kiremit-sucuk.webp" },
-    { name: "Kiremitte Kanat", price: 350 },
-    { name: "Kiremitte Tavuk", price: 300, image: "/images/menu/kiremit-tavuk.webp" },
-  ],
-  icecekler: [
-    { name: "Ayran (Büyük)", price: 30 },
-    { name: "Ayran (Küçük)", price: 20 },
-    { name: "330 ml Kola, Fanta, Sprite", price: 70 },
-    { name: "330 ml Meyve Suyu", price: 70 },
-    { name: "Soda", price: 20 },
-    { name: "Meyveli Soda", price: 25 },
-    { name: "Su", price: 15 },
-    { name: "Şalgam", price: 60 },
-    { name: "Şıra", price: 60 },
-    { name: "1 Lt Kola-Fanta", price: 90 },
-    { name: "2.5 Lt Kola-Fanta", price: 120 },
-  ],
-};
+export function urunBul(ad: string): Urun {
+  const u = URUNLER.find((x) => x.ad === ad);
+  if (!u) throw new Error(`Menüde yok: ${ad}`);
+  return u;
+}

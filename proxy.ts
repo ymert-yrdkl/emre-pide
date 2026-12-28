@@ -1,20 +1,11 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import { ISLETME } from "./app/data/isletme";
 
-export function proxy(request: NextRequest) {
-  const hostname = request.headers.get("host")?.toLowerCase() ?? "";
-
-  if (hostname.startsWith("menu.")) {
-    const url = request.nextUrl.clone();
-
-    if (url.pathname !== "/qr") {
-      url.pathname = "/qr";
-      return NextResponse.rewrite(url);
-    }
-  }
-
+/** Masalardaki basılı karekodlar menu.emrepide.com.tr'yi açar: yeni menüye geçici (302) yönlenir. */
+export function proxy(istek: NextRequest) {
+  const alan = istek.headers.get("host")?.toLowerCase() ?? "";
+  if (alan.startsWith("menu.")) return NextResponse.redirect(ISLETME.menu, 302);
   return NextResponse.next();
 }
 
-export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)"],
-};
+export const config = { matcher: ["/((?!_next/).*)"] };

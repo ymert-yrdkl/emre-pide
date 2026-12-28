@@ -1,56 +1,69 @@
-﻿import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
-
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import Alt, { AltCubuk } from "./components/Alt";
+import Ust from "./components/Ust";
+import YumusakKaydirma from "./components/YumusakKaydirma";
+import { ISLETME } from "./data/isletme";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-inter",
-  display: "swap",
+const bevan = localFont({ src: "./yazitipi/bevan.woff2", variable: "--f-bevan", adjustFontFallback: false, fallback: ["Rockwell", "Georgia", "serif"] });
+const barlow = localFont({
+  src: [
+    { path: "./yazitipi/barlow-500.woff2", weight: "500" },
+    { path: "./yazitipi/barlow-600.woff2", weight: "600" },
+  ],
+  variable: "--f-barlow",
 });
 
-const playfair = Playfair_Display({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-playfair",
-  display: "swap",
-});
+const aciklama =
+  "Düzce Azmimilli'de taş fırın pide: 36 çeşit pide, Trabzon pidesi, lahmacun ve kiremit yemekleri. Menü, güncel fiyatlar, adres ve sipariş: 0380 524 57 01.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://emrepide.com.tr"),
-  title: {
-    template: "%s | Emre Pide Salonu",
-    default: "Emre Pide Salonu — Düzce Taş Fırın Pide",
+  metadataBase: new URL(ISLETME.site),
+  title: { template: "%s | Emre Pide Düzce", default: "Emre Pide Salonu | Düzce'de taş fırın pide" },
+  description: aciklama,
+  openGraph: { siteName: ISLETME.ad, locale: "tr_TR", type: "website", images: [{ url: "/paylasim.jpg", width: 1200, height: 630, alt: "Emre Pide'nin pideleri" }] },
+  twitter: { card: "summary_large_image" },
+};
+export const viewport: Viewport = { themeColor: "#1a1513" };
+
+const isletmeVerisi = {
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "@id": `${ISLETME.site}/#isletme`,
+  name: ISLETME.ad,
+  url: ISLETME.site,
+  image: `${ISLETME.site}/paylasim.jpg`,
+  logo: `${ISLETME.site}/images/logo.svg`,
+  telephone: "+903805245701",
+  servesCuisine: ["Pide", "Lahmacun", "Türk mutfağı"],
+  priceRange: "₺₺",
+  menu: `${ISLETME.site}/lezzetler`,
+  hasMap: ISLETME.harita,
+  address: { "@type": "PostalAddress", streetAddress: "Azmimilli, Serhat Sk.", postalCode: "81020", addressLocality: "Düzce", addressCountry: "TR" },
+  geo: { "@type": "GeoCoordinates", latitude: 40.837344, longitude: 31.153405 },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "11:00",
+    closes: "00:00",
   },
-  description:
-    "Emre Pide Salonu resmi web sitesi. Düzce'de taş fırında hazırlanan pide çeşitleri, Trabzon pidesi, lahmacun, kiremit yemekleri, iletişim bilgileri ve QR menü erişimi.",
-  icons: {
-    icon: "/images/logo.svg",
-    apple: "/images/logo.svg",
-  },
-  openGraph: {
-    title: "Emre Pide Salonu — Düzce Taş Fırın Pide",
-    description:
-      "Düzce'de taş fırında hazırlanan pide çeşitleri, Trabzon pidesi, iletişim bilgileri ve QR menü erişimi.",
-    url: "https://emrepide.com.tr",
-    siteName: "Emre Pide Salonu",
-    locale: "tr_TR",
-    type: "website",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  sameAs: [ISLETME.instagram, ISLETME.facebook],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function KokDuzen({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="tr">
-      <body className={`${inter.variable} ${playfair.variable} antialiased`}>
-        {children}
+    <html lang="tr" className={`${bevan.variable} ${barlow.variable}`}>
+      <body>
+        <a className="atla" href="#icerik">
+          İçeriğe geç
+        </a>
+        <Ust />
+        <main id="icerik">{children}</main>
+        <Alt />
+        <AltCubuk />
+        <YumusakKaydirma />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(isletmeVerisi) }} />
       </body>
     </html>
   );
