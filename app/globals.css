@@ -217,6 +217,11 @@ h3 { font: inherit; }
   .cubuk a:first-child { background: var(--kirmizi); color: #fff; }
 }
 
+/* Tablet: pide başlığın altına yatar */
+@media (min-width: 600px) and (max-width: 899px) {
+  .hamur-pide { width: min(96vw, 68svh); top: 63%; rotate: -14deg; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @media (scripting: enabled) {
     .hamur { height: 520svh; }
