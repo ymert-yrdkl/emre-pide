@@ -10,7 +10,8 @@ açar, `proxy.ts` onu yeni menüye yönlendirir: bu yönlendirme bozulursa masad
 - Fiyatlar ve ürünler `app/data/menu.ts`, işletme bilgisi `app/data/isletme.ts`. Fiyat değişince menü panelinde de değiştirilir.
 - Tasarım: üç zemin (taş tezgâh, logo kırmızısı #cf103a, beyaz), başlık Bevan, metin Barlow. Açılışta hamur durur, içi değişir
   (`HamurSahnesi.tsx`): yalnız aynı kalıpta çekilen fotoğraflar kullanılır.
-- Commit, push ve yayın Yusuf'un onayıyla. Yayın: Coolify, uygulama "Emre Pide sitesi", elle Deploy.
+- Commit, push ve yayın Yusuf'un onayıyla. Yayın: BilHost paneli (https://153.56.221.173) › Siteler › emrepide.com.tr › Yayın ve
+  Geri Alma › Yeniden Yayınla.
 
 ## Komutlar
 
@@ -21,6 +22,7 @@ açar, `proxy.ts` onu yeni menüye yönlendirir: bu yönlendirme bozulursa masad
 
 ## Durum
 
-- 28 Aralık 2026: site baştan yazıldı (`yeni-site` dalı). Blog kalktı (yalnız özetleri vardı), adresi /hikaye'ye yönlenir.
+- YAYINDA (28 Aralık 2026, Yusuf: "evet yayına al"): site baştan yazıldı, menü https://menu.fanussoft.com/m/emre-pide (panel kodu
+  `dh6vnd`, Yusuf'un hesabında). Menü deneme süresinde: süresi dolarsa masadaki karekodlar boşa düşer. Önceki site `eb14ba8`. Blog kalktı (yalnız özetleri vardı), adresi /hikaye'ye yönlenir.
 - İşletmeden beklenenler: 33 ürünün fotoğrafı, Akdeniz / Dört Mevsim / Sucuk Döner / Sucuk Döner Kaşarlı pidelerin fiyatı
   (fotoğrafı var, menüde yok), içindekiler ve alerjenler, salon ve fırın fotoğrafı.
