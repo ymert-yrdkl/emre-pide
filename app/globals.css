@@ -217,6 +217,11 @@ h3 { font: inherit; }
   .cubuk a:first-child { background: var(--kirmizi); color: #fff; }
 }
 
+/* Kısa telefon ekranı: pide küçülür, başlıkla ad arasına sığar */
+@media (max-width: 599px) and (max-height: 740px) {
+  .hamur-pide { width: min(104vw, 62svh); top: 59%; rotate: -20deg; }
+}
+
 /* Tablet: pide başlığın altına yatar */
 @media (min-width: 600px) and (max-width: 899px) {
   .hamur-pide { width: min(96vw, 68svh); top: 63%; rotate: -14deg; }
