@@ -23,6 +23,6 @@ açar, `proxy.ts` onu yeni menüye yönlendirir: bu yönlendirme bozulursa masad
 ## Durum
 
 - YAYINDA (28 Aralık 2026, Yusuf: "evet yayına al"): site baştan yazıldı, menü https://menu.fanussoft.com/m/emre-pide (panel kodu
-  `dh6vnd`, Yusuf'un hesabında). Menü deneme süresinde: süresi dolarsa masadaki karekodlar boşa düşer. Önceki site `eb14ba8`. Blog kalktı (yalnız özetleri vardı), adresi /hikaye'ye yönlenir.
+  `dh6vnd`, müşterinin kendi hesabında, ücretsiz ve süresiz). Şifre sunucudaki `/root/musteri-parola.sh` ile değişir. Önceki site `eb14ba8`. Blog kalktı (yalnız özetleri vardı), adresi /hikaye'ye yönlenir.
 - İşletmeden beklenenler: 33 ürünün fotoğrafı, Akdeniz / Dört Mevsim / Sucuk Döner / Sucuk Döner Kaşarlı pidelerin fiyatı
   (fotoğrafı var, menüde yok), içindekiler ve alerjenler, salon ve fırın fotoğrafı.
